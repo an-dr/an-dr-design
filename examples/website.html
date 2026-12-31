@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website example</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/components.css">
+<style>
+.page { max-width: 1080px; margin: 0 auto; padding: 0 20px 64px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 14px 0; }
+header .ad-title { margin-right: auto; }
+header .ad-nav-item { width: auto; }
+.hero { padding: 72px 0 56px; }
+.hero p { max-width: 56ch; margin: 16px 0 28px; font-size: 18px; color: var(--ad-text-2); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--ad-gap-page); }
+.cards p { margin: 8px 0 14px; }
+section { margin-top: 48px; }
+section > .ad-title { margin-bottom: 14px; font-size: 22px; }
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--ad-gap-page); align-items: start; }
+form { display: grid; gap: 14px; }
+label { display: grid; gap: 5px; font-weight: 600; font-size: 14px; }
+label .ad-input { font-weight: 400; }
+.messages { display: grid; gap: 10px; }
+</style>
+</head>
+<body class="ad-site">
+<div class="page">
+<header>
+<span class="ad-title">Northlight Studio</span>
+<nav aria-label="Main" style="display:flex">
+<a class="ad-nav-item" href="#" aria-current="page">Home</a>
+<a class="ad-nav-item" href="#work">Work</a>
+<a class="ad-nav-item" href="#contact">Contact</a>
+</nav>
+</header>
+<main>
+<div class="hero">
+<h1 class="ad-title ad-title-page">Small tools for people who build hardware</h1>
+<p>We design test rigs, firmware and the software around them, and hand over everything you need to run it yourself.</p>
+<div class="actions"><a class="ad-button" href="#contact">Start a project</a><a class="ad-button ad-button-quiet" href="#work">See our work</a></div>
+</div>
+<div class="cards">
+<div class="ad-card ad-card-body"><h2 class="ad-title">Test rigs</h2><p>Fixtures that check every board before it leaves the bench.</p><span class="ad-tag">Hardware</span></div>
+<div class="ad-card ad-card-body"><h2 class="ad-title">Firmware</h2><p>Code you can read, update and still understand in five years.</p><span class="ad-tag ad-tag-teal">Embedded</span></div>
+<div class="ad-card ad-card-body"><h2 class="ad-title">Dashboards</h2><p>One screen that says what needs attention today.</p><span class="ad-tag ad-tag-pink">Web</span></div>
+</div>
+<section id="work">
+<h2 class="ad-title">Recent work</h2>
+<div class="ad-card">
+<button class="ad-row is-new"><strong>Greenhouse</strong><span><strong>Climate controller</strong> <span class="ad-hint">Keeps eight rooms at their own temperature.</span></span><span class="ad-hint">2026</span></button>
+<button class="ad-row" aria-current="true"><strong>Rail lab</strong><span><strong>Brake test bench</strong> <span class="ad-hint">Measures wear without taking the unit apart.</span></span><span class="ad-hint">2025</span></button>
+<button class="ad-row"><strong>City library</strong><span><strong>Return desk</strong> <span class="ad-hint">Sorts books as they arrive.</span></span><span class="ad-hint">2024</span></button>
+</div>
+</section>
+<section id="contact">
+<h2 class="ad-title">Contact</h2>
+<div class="contact">
+<form class="ad-card ad-card-body" onsubmit="return false">
+<label>Name<input class="ad-input" autocomplete="off" placeholder="Your name"></label>
+<label>What do you need?<textarea class="ad-input" rows="4" placeholder="A sentence or two is enough"></textarea></label>
+<div><button class="ad-button">Send</button></div>
+</form>
+<div class="messages">
+<div class="ad-message">Sent. We will answer within two days.</div>
+<div class="ad-message ad-message-warning">Warning: the file is larger than 10 MB.</div>
+<div class="ad-message ad-message-danger">Error: the name is missing.</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>

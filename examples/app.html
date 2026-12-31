@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App example</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<style>
+body { display: grid; grid-template: 52px minmax(0, 1fr) / 56px 236px minmax(0, 1fr); height: 100vh; overflow: hidden; }
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0 var(--ad-gap) 0 56px; }
+.search { width: min(460px, 42vw); margin-left: 109px; border-color: var(--ad-card-edge); }
+.rail { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-bottom: 10px; }
+.side { margin: 0 var(--ad-gap) var(--ad-gap) 0; padding: 8px; overflow: auto; }
+main { display: grid; grid-template-rows: minmax(140px, 46%) minmax(0, 1fr); gap: var(--ad-gap); min-width: 0; padding: 0 var(--ad-gap) var(--ad-gap) 0; }
+main > * { overflow: auto; }
+.who { display: flex; align-items: center; gap: 12px; }
+.who time { margin-left: auto; }
+.text { max-width: 68ch; }
+@media (max-width: 800px) {
+  body { grid-template-columns: 56px minmax(0, 1fr); }
+  .side { display: none; }
+  .search { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<svg style="display:none"><defs>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol><symbol id="find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 1h-15zM10 21h4"/></symbol>
+<symbol id="inbox" viewBox="0 0 24 24"><path d="M4 13 7 5h10l3 8v6H4zM4 13h5l1 3h4l1-3h5"/></symbol><symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+<symbol id="ppl" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3 2.700 3 5.500"/></symbol><symbol id="act" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+<symbol id="cog" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="star" viewBox="0 0 24 24"><path d="m12 4 2.500 5 5.500.8-4 3.900.9 5.500-4.900-2.600-4.900 2.600.9-5.500-4-3.900 5.500-.8z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></symbol><symbol id="send" viewBox="0 0 24 24"><path d="M20 4 4 11l6 3 3 6zM10 14l4-4"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4"/></symbol><symbol id="bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M4 5h16v4H4zM5 9v11h14V9M10 13h4"/></symbol><symbol id="back" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M4 12h10c4 0 6 2 6 6"/></symbol>
+</defs></svg>
+<header>
+<button class="ad-button"><svg class="ad-icon" aria-hidden="true"><use href="#pen"/></svg>Compose</button>
+<input class="ad-input search" type="search" aria-label="Search" placeholder="Search all mailboxes">
+<button class="ad-icon-button" style="margin-left:auto" aria-label="Notifications"><svg class="ad-icon" aria-hidden="true"><use href="#bell"/></svg></button>
+</header>
+<nav class="rail" aria-label="Views">
+<button class="ad-icon-button" aria-current="page" aria-label="Mail"><svg class="ad-icon" aria-hidden="true"><use href="#inbox"/></svg></button>
+<button class="ad-icon-button" aria-label="Calendar"><svg class="ad-icon" aria-hidden="true"><use href="#cal"/></svg></button>
+<button class="ad-icon-button" aria-label="Contacts"><svg class="ad-icon" aria-hidden="true"><use href="#ppl"/></svg></button>
+<button class="ad-icon-button" aria-label="Activity"><svg class="ad-icon" aria-hidden="true"><use href="#act"/></svg></button>
+<button class="ad-icon-button" style="margin-top:auto" aria-label="Preferences"><svg class="ad-icon" aria-hidden="true"><use href="#cog"/></svg></button>
+</nav>
+<nav class="ad-card side" aria-label="Folders">
+<button class="ad-nav-item" aria-current="page"><svg class="ad-icon" aria-hidden="true"><use href="#inbox"/></svg>Inbox<span class="ad-count">3</span></button>
+<button class="ad-nav-item"><svg class="ad-icon" aria-hidden="true"><use href="#star"/></svg>Starred</button>
+<button class="ad-nav-item"><svg class="ad-icon" aria-hidden="true"><use href="#clock"/></svg>Snoozed<span class="ad-count">2</span></button>
+<button class="ad-nav-item"><svg class="ad-icon" aria-hidden="true"><use href="#send"/></svg>Sent</button>
+<button class="ad-nav-item"><svg class="ad-icon" aria-hidden="true"><use href="#file"/></svg>Drafts<span class="ad-count">1</span></button>
+<button class="ad-nav-item"><svg class="ad-icon" aria-hidden="true"><use href="#box"/></svg>Archive</button>
+<button class="ad-nav-item"><svg class="ad-icon" aria-hidden="true"><use href="#bin"/></svg>Trash</button>
+</nav>
+<main>
+<section class="ad-card" id="list" aria-label="Messages">
+<button class="ad-row is-new"><strong>Mira Holt</strong><span><span class="ad-tag">Work</span> <strong>Agenda for Thursday</strong> <span class="ad-hint">I moved the budget to the top so we can decide early.</span></span><time class="ad-hint">09:42</time></button>
+<button class="ad-row" aria-current="true"><strong>Tom Vance</strong><span><strong>Photos from the cabin weekend</strong> <span class="ad-hint">The snow finally stopped on the last morning, so there are a few good ones.</span></span><time class="ad-hint">09:10</time></button>
+<button class="ad-row is-new"><strong>City Library</strong><span><strong>Your reservation is ready</strong> <span class="ad-hint">You can collect it at the front desk until 4 January.</span></span><time class="ad-hint">08:55</time></button>
+<button class="ad-row"><strong>Rail Tickets</strong><span><span class="ad-tag ad-tag-teal">Travel</span> <strong>Booking confirmed, 3 January</strong> <span class="ad-hint">Your seats are in coach 5, by the window.</span></span><time class="ad-hint">Sun</time></button>
+<button class="ad-row"><strong>Nora Lind</strong><span><span class="ad-tag ad-tag-pink">Home</span> <strong>Recipe you asked for</strong> <span class="ad-hint">Let the dough rest overnight, it makes all the difference.</span></span><time class="ad-hint">Sun</time></button>
+<button class="ad-row is-new"><strong>Hotel Fjord</strong><span><span class="ad-tag ad-tag-teal">Travel</span> <strong>Before you arrive</strong> <span class="ad-hint">Check-in opens at 15:00, and breakfast is included.</span></span><time class="ad-hint">Sun</time></button>
+</section>
+<article class="ad-card">
+<div class="ad-card-bar"><h1 class="ad-title">Photos from the cabin weekend</h1><button class="ad-icon-button" aria-label="Archive"><svg class="ad-icon" aria-hidden="true"><use href="#box"/></svg></button><button class="ad-icon-button" aria-label="Delete"><svg class="ad-icon" aria-hidden="true"><use href="#bin"/></svg></button></div>
+<div class="ad-card-body">
+<div class="who"><span class="ad-avatar" aria-hidden="true">TV</span><div><b>Tom Vance</b><br><span class="ad-hint">to you</span></div><time class="ad-hint">09:10</time></div>
+<p class="text">The snow finally stopped on the last morning, so there are a few good ones. Pick your favourites and I will print them.</p>
+<button class="ad-button ad-button-quiet"><svg class="ad-icon" aria-hidden="true"><use href="#back"/></svg>Reply</button>
+</div>
+</article>
+</main>
+<script>
+// Clicking a row or a navigation item selects it, to show the states.
+document.addEventListener('click', event => {
+  const item = event.target.closest('.ad-row, .ad-nav-item, .rail .ad-icon-button');
+  if (!item) return;
+  item.parentElement.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  item.setAttribute('aria-current', 'true');
+  item.classList.remove('is-new');
+});
+</script>
+</body>
+</html>

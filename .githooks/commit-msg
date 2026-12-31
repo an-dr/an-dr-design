@@ -1,0 +1,7 @@
+#!/bin/sh
+# Rejects commit messages that credit an AI tool. The rule is in AGENTS.md.
+ai='claude|anthropic|chatgpt|openai|codex|copilot|gemini|cursor|devin|aider|\bai\b'
+if grep -v '^#' "$1" | grep -iE "^[[:space:]]*[a-z-]+-by:.*($ai)|generated (with|by).*($ai)" >&2; then
+  echo "Commit rejected: remove the AI credit above (see AGENTS.md)." >&2
+  exit 1
+fi

@@ -1,0 +1,106 @@
+/* Building blocks of the design. Load tokens/tokens.css first. */
+
+*, *::before, *::after { box-sizing: border-box; }
+/* Apps use the system font. A website adds class="ad-site" to body for Poppins. */
+body { --ad-font: var(--ad-font-app); }
+body.ad-site { --ad-font: var(--ad-font-site); }
+body {
+  margin: 0;
+  background: var(--ad-frame);
+  color: var(--ad-text);
+  font: 15px/1.6 var(--ad-font);
+  scrollbar-color: #c2baac transparent;
+}
+a { color: var(--ad-cobalt); text-underline-offset: .15em; }
+a:hover { color: var(--ad-cobalt-dark); }
+:focus-visible { outline: 2px solid var(--ad-cobalt); outline-offset: 2px; }
+
+/* Titles */
+.ad-title { margin: 0; color: var(--ad-cobalt); font-size: 18px; font-weight: 650; line-height: 1.35; }
+.ad-title-page { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+.ad-label { margin: 0; padding: 16px 10px 5px; color: var(--ad-cobalt); font-size: 12px; font-weight: 600; }
+.ad-hint { color: var(--ad-text-3); font-size: 13px; }
+
+/* Card: white, outlined, never shadowed */
+.ad-card {
+  min-width: 0;
+  background: var(--ad-card);
+  border: 1px solid var(--ad-card-edge);
+  border-radius: var(--ad-radius-card);
+  overflow: hidden;
+}
+.ad-card-body { padding: 18px 22px; }
+.ad-card-bar { display: flex; align-items: center; gap: 4px; padding: 10px 12px 10px 22px; border-bottom: 1px solid var(--ad-line); }
+.ad-card-bar > .ad-title { margin-right: auto; }
+
+/* Buttons. One main button per view */
+.ad-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--ad-control); padding: 0 16px;
+  border: 0; border-radius: var(--ad-radius-control);
+  background: var(--ad-cobalt); color: var(--ad-card);
+  font: 600 14px/1.2 var(--ad-font); text-decoration: none; cursor: pointer;
+}
+.ad-button:hover { background: var(--ad-cobalt-dark); color: var(--ad-card); }
+.ad-button-quiet { background: var(--ad-soft); color: var(--ad-text); }
+.ad-button-quiet:hover { background: var(--ad-card-edge); color: var(--ad-text); }
+.ad-icon-button {
+  display: grid; place-items: center; width: var(--ad-control); height: var(--ad-control); padding: 0;
+  border: 0; border-radius: var(--ad-radius-control); background: none; color: var(--ad-text-2); cursor: pointer;
+}
+.ad-icon-button:hover { background: var(--ad-hover-strong); }
+.ad-icon-button[aria-current], .ad-icon-button[aria-current]:hover { background: var(--ad-cobalt-tint); color: var(--ad-cobalt); }
+.ad-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Input */
+.ad-input {
+  width: 100%; min-height: var(--ad-control); padding: 6px 12px;
+  border: 1px solid var(--ad-control-edge); border-radius: var(--ad-radius-control);
+  background: var(--ad-card); color: var(--ad-text); font: inherit;
+}
+.ad-input::placeholder { color: var(--ad-text-3); opacity: 1; }
+.ad-input:focus { outline: 2px solid var(--ad-cobalt); outline-offset: -1px; }
+
+/* Navigation item. The current one carries aria-current */
+.ad-nav-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 33px; padding: 0 10px;
+  border: 0; border-radius: var(--ad-radius-control); background: none; color: var(--ad-text);
+  font: 14px/1.3 var(--ad-font); text-align: left; text-decoration: none; cursor: pointer;
+}
+.ad-nav-item:hover { background: var(--ad-hover-strong); color: var(--ad-text); }
+.ad-nav-item[aria-current], .ad-nav-item[aria-current]:hover { background: var(--ad-cobalt-tint); color: var(--ad-cobalt-dark); font-weight: 600; }
+.ad-count { margin-left: auto; color: var(--ad-pink-text); font-size: 12px; font-weight: 600; }
+
+/* List row. New: .is-new. Selected: aria-current */
+.ad-row {
+  display: grid; grid-template-columns: 8px 180px minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  width: 100%; min-height: var(--ad-row); padding: 0 18px 0 14px;
+  border: 0; border-bottom: 1px solid var(--ad-line); background: none; color: var(--ad-text-2);
+  font: 14px/1.3 var(--ad-font); text-align: left; cursor: pointer;
+}
+.ad-row > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-row:hover { background: var(--ad-hover); }
+.ad-row:focus-visible { outline-offset: -2px; }
+.ad-row strong { font-weight: 400; }
+.ad-row::before { content: ""; width: 8px; height: 8px; border-radius: 50%; }
+.ad-row.is-new { color: var(--ad-text); }
+.ad-row.is-new::before { background: var(--ad-pink); }
+.ad-row.is-new strong, .ad-row[aria-current] strong { font-weight: 650; }
+.ad-row[aria-current], .ad-row[aria-current]:hover { background: var(--ad-teal-tint); color: var(--ad-text); box-shadow: inset 4px 0 0 var(--ad-teal); }
+@media (max-width: 700px) {
+  .ad-row { grid-template-columns: 8px minmax(0, 1fr) auto; row-gap: 2px; padding-block: 9px; }
+  .ad-row > :nth-child(2) { grid-area: 2 / 2 / auto / -1; }
+}
+
+/* Tag */
+.ad-tag { display: inline-block; padding: 0 8px; border-radius: var(--ad-radius-tag); background: var(--ad-cobalt-tint); color: var(--ad-cobalt-dark); font-size: 12px; font-weight: 500; line-height: 19px; }
+.ad-tag-teal { background: var(--ad-teal-tint); color: var(--ad-teal-dark); }
+.ad-tag-pink { background: var(--ad-pink-tint); color: var(--ad-pink-dark); }
+
+/* Avatar */
+.ad-avatar { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--ad-cobalt); color: var(--ad-card); font-size: 14px; font-weight: 650; }
+
+/* Message. Start its text with the word: Saved, Warning, Error */
+.ad-message { padding: 10px 14px; border: 1px solid currentColor; border-radius: var(--ad-radius-control); background: var(--ad-card); color: var(--ad-success); }
+.ad-message-warning { color: var(--ad-warning); }
+.ad-message-danger { color: var(--ad-danger); }
